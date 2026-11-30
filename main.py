@@ -93,7 +93,8 @@ with open("cover_letter.txt", "w",encoding="utf-8") as file_en:
 
     file_en.write(company_name +"\n")
     if AnsprechpartnerVorhanden:
-        file_en.write(FirstName_part + " " + Name_part + "\n")
+        file_en.write(Name_part + " " + FirstName_part + "\n")
+    file_en.write(STR_firma + " " + NR_firma + "\n")
     file_en.write(str(PLZ_firma) + " " + str(ORT_firma) + "\n")
     file_en.write(ORT_eigen + ", " + str(heute) + "\n\n")
     file_en.write("Applikation for a job as a " + occupation + ".\n")
@@ -106,7 +107,7 @@ with open("cover_letter.txt", "w",encoding="utf-8") as file_en:
     file_en.write("Kind regards," + "\n")
     file_en.write(Vorname +" "+ Name +  "\n")
 aktuelles_verzeichnis = os.getcwd()
-print("Cover Letter Created successfully! \nAt: " + aktuelles_verzeichnis+"cover_letter.txt"+"\n")
+print("Cover Letter Created successfully! \nAt: " + os.path.join(aktuelles_verzeichnis, "cover_letter.txt")+"\n")
 
 if do_german:
     with open("Anschreiben.txt", "w",encoding="utf-8") as file_de:
@@ -117,7 +118,8 @@ if do_german:
 
         file_de.write(company_name + "\n")
         if AnsprechpartnerVorhanden:
-            file_de.write(FirstName_part + " " + Name_part + "\n")
+            file_de.write(Name_part + " " + FirstName_part + "\n")
+        file_de.write(STR_firma + " " + NR_firma + "\n")
         file_de.write(str(PLZ_firma) + " " + str(ORT_firma) + "\n\n")
         file_de.write("Bewerbung um eine Stelle als " + occupation + ".\n")
         file_de.write("Mit großem Interesse habe ich Ihre Ausschreibung gelesen und bewerbe mich hiermit um die ausgeschriebene Position.\n Besonders die Möglichkeiten in Ihrem Unternehmen haben meine Aufmerksamkeit geweckt." + ".\n\n")
@@ -129,6 +131,6 @@ if do_german:
         file_de.write("Mit freundlichen Grüßen" + "\n")
         file_de.write(Vorname +" "+ Name + "\n\n\n")
         file_de.write(ORT_eigen + ", den " + str(heute) + "_______________" +"\n\n")
-    print("\nAnschreiben erfolgreich erstellt! \nUnter: " + aktuelles_verzeichnis+"Anschreiben.txt"+"\n")
+    print("\nAnschreiben erfolgreich erstellt! \nUnter: " + os.path.join(aktuelles_verzeichnis, "Anschreiben.txt")+"\n")
 
 
